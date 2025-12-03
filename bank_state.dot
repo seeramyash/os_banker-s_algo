@@ -1,0 +1,32 @@
+digraph Bankers {
+rankdir=LR;
+node [style=filled,fontname="Arial"];
+R0 [shape=ellipse,fillcolor=lightblue,label="R0\nTotal=10\nAvail=3"];
+R1 [shape=ellipse,fillcolor=lightblue,label="R1\nTotal=5\nAvail=3"];
+R2 [shape=ellipse,fillcolor=lightblue,label="R2\nTotal=7\nAvail=2"];
+P0 [shape=box,fillcolor=lightyellow,label="P0\nAlloc=1\nNeed=14"];
+P1 [shape=box,fillcolor=lightyellow,label="P1\nAlloc=2\nNeed=5"];
+P2 [shape=box,fillcolor=lightyellow,label="P2\nAlloc=5\nNeed=6"];
+P3 [shape=box,fillcolor=lightyellow,label="P3\nAlloc=4\nNeed=2"];
+P4 [shape=box,fillcolor=lightyellow,label="P4\nAlloc=2\nNeed=8"];
+P0 -> R0 [style=dashed,label="need:7"];
+R1 -> P0 [label="1"];
+P0 -> R1 [style=dashed,label="need:4"];
+P0 -> R2 [style=dashed,label="need:3"];
+R0 -> P1 [label="2"];
+P1 -> R0 [style=dashed,label="need:1"];
+P1 -> R1 [style=dashed,label="need:2"];
+P1 -> R2 [style=dashed,label="need:2"];
+R0 -> P2 [label="3"];
+P2 -> R0 [style=dashed,label="need:6"];
+R2 -> P2 [label="2"];
+R0 -> P3 [label="2"];
+R1 -> P3 [label="1"];
+P3 -> R1 [style=dashed,label="need:1"];
+R2 -> P3 [label="1"];
+P3 -> R2 [style=dashed,label="need:1"];
+P4 -> R0 [style=dashed,label="need:4"];
+P4 -> R1 [style=dashed,label="need:3"];
+R2 -> P4 [label="2"];
+P4 -> R2 [style=dashed,label="need:1"];
+}
